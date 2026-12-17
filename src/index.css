@@ -1,0 +1,80 @@
+:root {
+  font-family: "Golos Text Variable", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--warm);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --ink: #242522;
+  --muted: #656761;
+  --accent: #3d5974;
+  --accent-hover: #293d50;
+  --line: #deddd5;
+  --surface: #eeece5;
+  --paper: #fff;
+  --warm: #f8f7f2;
+  --sand: #e7dfd1;
+  --blue: #cadced;
+  --blue-light: #e5eef5;
+  --gray: #e0e3e1;
+  --error: #9c3c39;
+  --display: "Literata Variable", Georgia, serif;
+  --radius: 12px;
+  --shadow: 0 1px 2px #5c55440a, 0 4px 8px #5c554408, 0 16px 32px #5c55440b;
+  --motion-curve: cubic-bezier(0.22, 1, 0.36, 1);
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  min-width: 280px;
+}
+body,
+button,
+input,
+select {
+  font-size: 1rem;
+}
+button,
+input,
+select {
+  font-family: inherit;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+figure,
+h1,
+h2,
+h3,
+ol,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+p {
+  text-wrap: pretty;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+[id] {
+  scroll-margin-top: 2rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

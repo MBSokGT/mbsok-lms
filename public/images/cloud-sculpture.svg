@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" fill="none">
+<defs>
+ <radialGradient id="puff" cx=".3" cy=".18" r=".82"><stop offset="0" stop-color="#fffef9"/><stop offset=".38" stop-color="#fafbf8"/><stop offset=".7" stop-color="#e1e9ee"/><stop offset="1" stop-color="#aebfd0"/></radialGradient>
+ <radialGradient id="lit" cx=".28" cy=".12" r=".9"><stop stop-color="#fffef8"/><stop offset=".48" stop-color="#fafaf5"/><stop offset=".82" stop-color="#dce6ec"/><stop offset="1" stop-color="#b9cada"/></radialGradient>
+ <radialGradient id="front" cx=".36" cy=".08" r=".92"><stop stop-color="#fffffb"/><stop offset=".55" stop-color="#f5f6f1"/><stop offset="1" stop-color="#d5dfe6"/></radialGradient>
+ <linearGradient id="body" x1="500" y1="130" x2="500" y2="510" gradientUnits="userSpaceOnUse"><stop stop-color="#fefef9"/><stop offset=".6" stop-color="#d4e0ea"/><stop offset="1" stop-color="#c0cedb" stop-opacity="0"/></linearGradient>
+ <linearGradient id="dissolve" x1="0" y1="0" x2="0" y2="560" gradientUnits="userSpaceOnUse"><stop offset=".6" stop-color="white"/><stop offset=".96" stop-color="white" stop-opacity="0"/></linearGradient>
+ <mask id="fade"><rect width="1000" height="560" fill="url(#dissolve)"/></mask>
+ <filter id="soft" x="-8%" y="-12%" width="116%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".018 .026" numOctaves="2" seed="12" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="1.1"/></filter>
+</defs>
+<g mask="url(#fade)" filter="url(#soft)">
+ <ellipse cx="494" cy="357" rx="447" ry="158" fill="url(#body)"/>
+ <ellipse cx="196" cy="300" rx="148" ry="105" fill="url(#puff)"/>
+ <ellipse cx="313" cy="221" rx="129" ry="138" fill="url(#puff)"/>
+ <ellipse cx="462" cy="168" rx="139" ry="150" fill="url(#lit)"/>
+ <ellipse cx="605" cy="207" rx="143" ry="131" fill="url(#puff)"/>
+ <ellipse cx="748" cy="274" rx="137" ry="112" fill="url(#puff)"/>
+ <ellipse cx="851" cy="335" rx="121" ry="84" fill="url(#lit)"/>
+ <ellipse cx="124" cy="372" rx="98" ry="65" fill="url(#lit)"/>
+ <ellipse cx="270" cy="350" rx="127" ry="100" fill="url(#lit)"/>
+ <ellipse cx="394" cy="300" rx="125" ry="113" fill="url(#front)"/>
+ <ellipse cx="532" cy="314" rx="133" ry="117" fill="url(#lit)"/>
+ <ellipse cx="675" cy="352" rx="119" ry="94" fill="url(#front)"/>
+ <ellipse cx="780" cy="392" rx="106" ry="76" fill="url(#front)"/>
+ <ellipse cx="204" cy="415" rx="146" ry="72" fill="url(#front)"/>
+ <ellipse cx="390" cy="432" rx="166" ry="93" fill="url(#front)"/>
+ <ellipse cx="593" cy="440" rx="166" ry="87" fill="url(#front)"/>
+</g></svg>

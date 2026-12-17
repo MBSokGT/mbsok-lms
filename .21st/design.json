@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "project": {
+    "name": "MBSok LMS",
+    "productType": "Лендинг LMS для авторов курсов и онлайн-школ",
+    "stack": [
+      "react",
+      "vite"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "src/index.css",
+      "src/App.css"
+    ],
+    "components": [
+      "src/App.jsx",
+      "src/CourseExamples.jsx"
+    ],
+    "assets": [
+      "public/images/cloud-sculpture.svg"
+    ],
+    "instructions": [
+      "AGENTS.md"
+    ]
+  },
+  "design": {
+    "colorMode": "light",
+    "colors": {
+      "--ink": {
+        "value": "#242522",
+        "source": "src/index.css"
+      },
+      "--muted": {
+        "value": "#656761",
+        "source": "src/index.css"
+      },
+      "--accent": {
+        "value": "#3d5974",
+        "source": "src/index.css"
+      },
+      "--accent-hover": {
+        "value": "#293d50",
+        "source": "src/index.css"
+      },
+      "--line": {
+        "value": "#deddd5",
+        "source": "src/index.css"
+      },
+      "--surface": {
+        "value": "#eeece5",
+        "source": "src/index.css"
+      },
+      "--paper": {
+        "value": "#fff",
+        "source": "src/index.css"
+      },
+      "--warm": {
+        "value": "#f8f7f2",
+        "source": "src/index.css"
+      },
+      "--sand": {
+        "value": "#e7dfd1",
+        "source": "src/index.css"
+      },
+      "--blue": {
+        "value": "#cadced",
+        "source": "src/index.css"
+      },
+      "--blue-light": {
+        "value": "#e5eef5",
+        "source": "src/index.css"
+      },
+      "--gray": {
+        "value": "#e0e3e1",
+        "source": "src/index.css"
+      },
+      "--error": {
+        "value": "#9c3c39",
+        "source": "src/index.css"
+      }
+    },
+    "typography": {
+      "family": "Golos Text Variable",
+      "display": "Literata Variable",
+      "headings": "400",
+      "body": "400–500"
+    },
+    "spacing": {},
+    "radius": {
+      "card": "12px",
+      "panel": "24px",
+      "courseCard": "16px"
+    },
+    "shadows": {},
+    "motion": {
+      "--motion-curve": {
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "source": "src/index.css"
+      }
+    },
+    "density": "unknown"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": [],
+    "patterns": [
+      "Четыре переключаемых сценария публикации и доступа",
+      "Три демонстрационные учебные программы с независимым локальным состоянием"
+    ]
+  },
+  "constraints": {
+    "must": [],
+    "avoid": []
+  },
+  "decisions": [
+    {
+      "decision": "Светлый первый экран с тёплым фоном, синим действием и фотографией автора в геометрическом обрамлении. Интерактивный пример курса расположен в блоке возможностей.",
+      "source": "Референс Dribbble 21017808, выбранный пользователем, и Editorial Collage Hero на 21st.dev",
+      "references": [
+        "https://dribbble.com/shots/21017808-E-learning-Online-Course-Landing-Page-Home-Page-UI",
+        "https://21st.dev/@felipemenezes098/components/hero-04"
+      ]
+    },
+    {
+      "decision": "Сдержанное скандинавское направление по уточнению пользователя. Молочная основа, глубокий синий, песочный и серо-зелёный в модульном фотоколлаже. Лёгкие заголовки, тонкие линии и прямоугольные элементы. Форма демо и продуктовый пример оформлены в общей палитре.",
+      "source": "Запрос пользователя от 2026-12-13 и референсы 21st.dev",
+      "references": [
+        "https://21st.dev/@felipemenezes098/components/hero-05",
+        "https://21st.dev/@felipemenezes098/components/hero-04"
+      ]
+    },
+    {
+      "decision": "Текущее направление: Passionfroot по текстовому референсу пользователя от 2026-12-15. Пастельно-голубое небо и мягкие облака, бежевый бумажный фон, серые и белые поверхности, почти чёрные CTA. Центрированный Literata с кириллицей, объёмная книга и парящие карточки курса. Мягкое появление секций, hover и переключение примеров. Анимации отключаются кнопкой или prefers-reduced-motion. Сценарий формы без отправки сохранён.",
+      "source": "Прямой запрос пользователя и приложенный Passionfroot Style Reference",
+      "references": [
+        "https://21st.dev/community/sites?site=buttercms.com&section=07-section"
+      ]
+    },
+    {
+      "decision": "Объёмные авторские облака в трёх планах, книга с физическим срезом страниц и диафрагмой, рукописные заметки. Анимации парения с увеличенной амплитудой, разной фазой и поворотом, небольшой параллакс от курсора. Пауза и reduced-motion отключают движение, сенсорный ввод не включает параллакс. Примеры оформлены как полка обложек, шаги — открытая типографическая последовательность вместо одинаковых карточек.",
+      "source": "Уточнение пользователя: ближе к референсу, объёмнее облака, заметнее парение, менее шаблонно.",
+      "references": [
+        "https://21st.dev/@kedhareswer/components/cloud-ledge-hero"
+      ]
+    },
+    {
+      "decision": "Название MBSok LMS в шапке, подвале и метаданных. Позиционирование от e-learning-эксперта для e-learning-экспертов, с заботой об учащихся и преподавателях. Аудитории и семь форматов материалов предоставлены пользователем; оформлены отдельным редакционным списком в текущей палитре.",
+      "source": "Запрос пользователя от 2026-12-15",
+      "references": [
+        "https://21st.dev/@tommyjepsen/components/feature-with-advantages"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "fact": "design.colorMode:light",
+      "source": "src/index.css, src/App.css"
+    },
+    {
+      "fact": "design.tokens",
+      "source": "src/App.css"
+    },
+    {
+      "fact": "design.tokens",
+      "source": "src/index.css"
+    },
+    {
+      "fact": "project.instructions",
+      "source": "AGENTS.md"
+    },
+    {
+      "fact": "project.stack:react",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:vite",
+      "source": "package.json"
+    }
+  ],
+  "generatedAt": "2026-12-10T17:52:49.951Z"
+}
