@@ -58,8 +58,15 @@ const iconPaths = {
 
 function LineIcon({ name }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.45"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <path d={iconPaths[name]} />
     </svg>
   );
@@ -67,7 +74,11 @@ function LineIcon({ name }) {
 
 function LearningMaterials() {
   return (
-    <section className="section materials" id="materials" aria-labelledby="materials-title">
+    <section
+      className="section materials"
+      id="materials"
+      aria-labelledby="materials-title"
+    >
       <div className="container reveal">
         <h2 id="materials-title">Материалы курса</h2>
         <dl className="material-grid">
@@ -124,28 +135,74 @@ function HeroVisual({ motionPaused }) {
       motionPaused ||
       event.pointerType !== "mouse" ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) return;
+    )
+      return;
     const bounds = event.currentTarget.getBoundingClientRect();
     stage.current.style.setProperty(
-      "--paper-drift", `${((event.clientX - bounds.left) / bounds.width - 0.5) * 14}px`,
+      "--paper-drift",
+      `${((event.clientX - bounds.left) / bounds.width - 0.5) * 14}px`,
     );
   }
   return (
-    <figure className="landing-collage" ref={stage}
-      onPointerMove={moveDepth} onPointerLeave={resetDepth}
-      role="img" aria-label="Иллюстрация урока «Типология клиентов в B2B»: программа курса и превью учебного видео">
-      <img className="collage-art" src="/images/landing-paper.webp" alt=""
-        width="1536" height="1024" fetchPriority="high" draggable="false" />
+    <figure
+      className="landing-collage"
+      ref={stage}
+      onPointerMove={moveDepth}
+      onPointerLeave={resetDepth}
+      role="img"
+      aria-label="Иллюстрация урока «Типология клиентов в B2B»: программа курса и превью учебного видео"
+    >
+      <img
+        className="collage-art"
+        src="/images/landing-paper.webp"
+        alt=""
+        width="1536"
+        height="1024"
+        fetchPriority="high"
+        draggable="false"
+      />
       <div className="collage-screen" aria-hidden="true">
+        <div className="collage-toolbar">
+          <span>
+            <LineIcon name="play" /> Курс
+          </span>
+          <span className="collage-dots">···</span>
+        </div>
         <div className="collage-rail">
-          <span><LineIcon name="play" /> Курс</span>
-          <i /><i /><i /><i />
+          <i />
+          <i />
+          <i />
+          <i />
         </div>
         <div className="collage-lesson">
           <strong>Типология клиентов в B2B</strong>
-          <div className="collage-video"><span><LineIcon name="play" /></span></div>
-          <div className="collage-timeline" />
+          <div className="collage-video">
+            <span>
+              <LineIcon name="play" />
+            </span>
+          </div>
+          <div className="collage-player">
+            <span>Ⅱ</span>
+            <div className="collage-timeline" />
+          </div>
         </div>
+      </div>
+      <div className="collage-message" aria-hidden="true">
+        <svg viewBox="0 0 42 38" fill="none">
+          <path
+            d="M8 3h26a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H18l-9 6v-6H8a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinejoin="round"
+          />
+          <circle cx="14" cy="16" r="1.4" fill="currentColor" />
+          <circle cx="21" cy="16" r="1.4" fill="currentColor" />
+          <circle cx="28" cy="16" r="1.4" fill="currentColor" />
+        </svg>
+        <span>
+          <i />
+          <i />
+        </span>
       </div>
     </figure>
   );
@@ -224,7 +281,9 @@ function DemoForm() {
             noValidate
             aria-labelledby="demo"
           >
-            <label className="visually-hidden" htmlFor="demo-email">Email</label>
+            <label className="visually-hidden" htmlFor="demo-email">
+              Email
+            </label>
             <div className="demo-controls">
               <input
                 id="demo-email"
@@ -241,7 +300,9 @@ function DemoForm() {
                 Запросить демо
               </button>
             </div>
-            <p className="demo-note" id="demo-note">Демо-форма не отправляет данные.</p>
+            <p className="demo-note" id="demo-note">
+              Демо-форма не отправляет данные.
+            </p>
             <p className="form-error" id="demo-error" aria-live="polite">
               {error}
             </p>
@@ -262,11 +323,19 @@ export default function App() {
   useReveal();
   useEffect(() => {
     const openFromHash = () => {
-      if (["#course-example", "#features", "#course-demo"].includes(window.location.hash)) {
+      if (
+        ["#course-example", "#features", "#course-demo"].includes(
+          window.location.hash,
+        )
+      ) {
         const panel = document.getElementById("course-demo");
         if (panel) {
           panel.open = true;
-          requestAnimationFrame(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView());
+          requestAnimationFrame(() =>
+            document
+              .getElementById(window.location.hash.slice(1))
+              ?.scrollIntoView(),
+          );
         }
       }
     };
@@ -275,7 +344,10 @@ export default function App() {
     return () => window.removeEventListener("hashchange", openFromHash);
   }, []);
   return (
-    <div className="app-shell landing-v2" data-motion={motionPaused ? "paused" : "active"}>
+    <div
+      className="app-shell landing-v2"
+      data-motion={motionPaused ? "paused" : "active"}
+    >
       <a className="skip-link" href="#main">
         К содержанию
       </a>
@@ -297,27 +369,41 @@ export default function App() {
             <div className="hero-copy">
               <h1 id="hero-title">
                 <span className="hero-line">
-                  LMS от <span className="hero-term">e-learning-эксперта</span>
+                  LMS от{" "}
+                  <span className="hero-term">
+                    <span>e-learning-</span>
+                    <wbr />
+                    эксперта
+                  </span>
                 </span>{" "}
                 <span className="hero-line">
-                  для <span className="hero-term">e-learning-экспертов</span>
+                  для{" "}
+                  <span className="hero-term">
+                    <span>e-learning-</span>
+                    <wbr />
+                    экспертов
+                  </span>
                 </span>
               </h1>
               <p className="hero-subtitle">
-                Собирайте уроки, проводите вебинары и открывайте доступ ученикам в одной LMS.
-              </p>
-              <p className="hero-positioning">
-                Для авторов курсов, онлайн-школ и команд обучения.
+                Для авторов курсов, онлайн-школ и команд корпоративного
+                обучения.
               </p>
               <div className="hero-actions">
                 <DemoLink className="button button-primary" />
               </div>
             </div>
             <HeroVisual motionPaused={motionPaused} />
-            <button className="motion-toggle" type="button" aria-pressed={motionPaused}
-              aria-label={motionPaused ? "Включить анимацию" : "Остановить анимацию"}
+            <button
+              className="motion-toggle"
+              type="button"
+              aria-pressed={motionPaused}
+              aria-label={
+                motionPaused ? "Включить анимацию" : "Остановить анимацию"
+              }
               title={motionPaused ? "Включить анимацию" : "Остановить анимацию"}
-              onClick={() => setMotionPaused(!motionPaused)}>
+              onClick={() => setMotionPaused(!motionPaused)}
+            >
               <span aria-hidden="true">{motionPaused ? "▷" : "Ⅱ"}</span>
             </button>
           </div>
