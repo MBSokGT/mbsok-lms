@@ -11,14 +11,16 @@
   "sources": {
     "tokens": [
       "src/index.css",
-      "src/App.css"
+      "src/App.css",
+      "src/Landing.css"
     ],
     "components": [
       "src/App.jsx",
       "src/CourseExamples.jsx"
     ],
     "assets": [
-      "public/images/cloud-sculpture.svg"
+      "public/images/cloud-sculpture.svg",
+      "public/images/landing-paper.webp"
     ],
     "instructions": [
       "AGENTS.md"
@@ -150,6 +152,10 @@
       "references": [
         "https://21st.dev/@tommyjepsen/components/feature-with-advantages"
       ]
+    },
+    {
+      "decision": "Публичный лендинг следует одобренному макету от 17.12: голубой первый экран с бумажным коллажем, сетка форматов, три шага, FAQ и голубая полоса демо. Пример курса остаётся интерактивным и раскрывается из блока материалов.",
+      "source": "Согласованный визуальный макет MBSok LMS"
     }
   ],
   "evidence": [

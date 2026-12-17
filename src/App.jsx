@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
+import "./Landing.css";
 import CourseExamples from "./CourseExamples.jsx";
 
 const steps = [
   {
-    title: "Подготовьте уроки",
+    title: "Создайте курс",
     description: "Соберите материалы курса и определите порядок занятий.",
   },
   {
-    title: "Опубликуйте курс",
-    description: "Разместите подготовленные уроки в LMS.",
+    title: "Добавьте материалы",
+    description: "Загрузите материалы и опубликуйте уроки в LMS.",
   },
   {
     title: "Откройте доступ",
@@ -19,19 +20,19 @@ const steps = [
 
 const questions = [
   {
-    question: "Кому подходит эта LMS?",
-    answer:
-      "MBSok LMS подходит онлайн-школам, командам корпоративного обучения и индивидуальным авторам курсов. Платформа помогает организовать обучение с заботой об учащихся и преподавателях.",
-  },
-  {
-    question: "Что можно опубликовать на платформе?",
+    question: "Какие форматы поддерживаются?",
     answer:
       "SCORM-курсы, лонгриды, файлы, фотографии, таблицы и базы знаний. Для живых занятий в MBSok LMS есть встроенная платформа для вебинаров.",
   },
   {
-    question: "Кто решает, какие ученики получат доступ?",
+    question: "Как открыть доступ к курсу?",
     answer:
-      "Доступом управляет автор курса, команда онлайн-школы или команда корпоративного обучения.",
+      "Доступом управляет автор курса или команда обучения: вы решаете, кому открыть уже опубликованный курс.",
+  },
+  {
+    question: "Кому подходит эта LMS?",
+    answer:
+      "MBSok LMS подходит онлайн-школам, командам корпоративного обучения и индивидуальным авторам курсов.",
   },
   {
     question: "Что произойдёт после заполнения формы?",
@@ -41,77 +42,55 @@ const questions = [
 ];
 
 const materialFormats = [
-  {
-    title: "SCORM-курсы",
-    description: "Готовые интерактивные курсы в формате SCORM.",
-    mark: "SCORM",
-  },
-  {
-    title: "Лонгриды",
-    description:
-      "Тексты и иллюстрации для последовательного погружения в тему.",
-    mark: "Aa",
-  },
-  {
-    title: "Встроенные вебинары",
-    description: "Живые занятия на встроенной платформе для вебинаров.",
-    mark: "LIVE",
-  },
-  {
-    title: "Файлы",
-    description: "Документы и дополнительные материалы к занятиям.",
-    mark: "DOC",
-  },
-  {
-    title: "Фото",
-    description:
-      "Фотографии и иллюстрации, которые помогают объяснить сложное.",
-    mark: "IMG",
-  },
-  {
-    title: "Таблицы",
-    description: "Данные, примеры расчётов и рабочие материалы для практики.",
-    mark: "GRID",
-  },
-  {
-    title: "Базы знаний",
-    description: "Справочные материалы, к которым удобно возвращаться.",
-    mark: "WIKI",
-  },
+  ["SCORM", "Готовые интерактивные курсы.", "layers"],
+  ["Лонгриды", "Тексты с иллюстрациями и примерами.", "page"],
+  ["Вебинары", "Живые занятия внутри платформы.", "video"],
+  ["База знаний", "Инструкции и справочные материалы.", "book"],
 ];
+
+const iconPaths = {
+  layers: "m2 8 10-5 10 5-10 5L2 8Zm0 4 10 5 10-5M2 16l10 5 10-5",
+  page: "M5 3h9l5 5v13H5V3Zm9 0v5h5M8 12h8m-8 4h8",
+  video: "M3 6h12v12H3V6Zm12 4 6-4v12l-6-4",
+  book: "M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15",
+  play: "m9 6 9 6-9 6V6Z",
+  chat: "M4 5h16v11h-8l-5 4v-4H4V5Zm4 5h8",
+};
+
+function LineIcon({ name }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round">
+      <path d={iconPaths[name]} />
+    </svg>
+  );
+}
 
 function LearningMaterials() {
   return (
-    <section className="section materials" aria-labelledby="materials-title">
-      <div className="container materials-layout reveal">
-        <div className="materials-intro">
-          <span className="eyebrow">Форматы обучения</span>
-          <h2 id="materials-title">
-            У знаний
-            <br />
-            много форм.
-          </h2>
-          <p>
-            Соберите в MBSok LMS материалы для самостоятельной работы, живых
-            занятий и ежедневной практики.
-          </p>
-          <a className="materials-link" href="#course-example">
-            Посмотреть пример курса <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-        <dl className="materials-list">
-          {materialFormats.map(({ title, description, mark }) => (
-            <div className="material-item" key={title}>
-              <dt>
-                <span className="material-mark" aria-hidden="true">
-                  {mark}
-                </span>
-                <span>{title}</span>
-              </dt>
-              <dd>{description}</dd>
+    <section className="section materials" id="materials" aria-labelledby="materials-title">
+      <div className="container reveal">
+        <h2 id="materials-title">Материалы курса</h2>
+        <dl className="material-grid">
+          {materialFormats.map(([title, description, icon]) => (
+            <div className="format-card" key={title}>
+              <LineIcon name={icon} />
+              <div>
+                <dt>{title}</dt>
+                <dd>{description}</dd>
+              </div>
             </div>
           ))}
         </dl>
+        <p className="materials-extras">
+          К урокам также можно прикреплять файлы, фото и таблицы.
+        </p>
+        <details className="course-disclosure" id="course-demo">
+          <summary>
+            Попробовать пример курса <span aria-hidden="true">+</span>
+          </summary>
+          <CourseExamples />
+        </details>
       </div>
     </section>
   );
@@ -120,14 +99,7 @@ function LearningMaterials() {
 function Logo() {
   return (
     <a className="brand" href="#top" aria-label="MBSok LMS, в начало страницы">
-      <span className="brand-mark" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-      </span>
-      <span className="brand-name">
-        MBSok <span className="brand-kind">LMS</span>
-      </span>
+      <span className="brand-name">MBSok LMS</span>
     </a>
   );
 }
@@ -135,46 +107,15 @@ function Logo() {
 function DemoLink({ className }) {
   return (
     <a className={className} href="#demo">
-      Запросить демо <span aria-hidden="true">↗</span>
+      Запросить демо
     </a>
-  );
-}
-
-function Sparkle({ className = "" }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 64 64"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M32 2C32 24 24 32 2 32C24 32 32 40 32 62C32 40 40 32 62 32C40 32 32 24 32 2Z"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
-
-function Cloud({ className }) {
-  return (
-    <div className={`cloud ${className}`} aria-hidden="true">
-      <img
-        src="/images/cloud-sculpture.svg"
-        alt=""
-        width="1000"
-        height="560"
-        draggable="false"
-      />
-    </div>
   );
 }
 
 function HeroVisual({ motionPaused }) {
   const stage = useRef(null);
   function resetDepth() {
-    stage.current?.style.setProperty("--pointer-x", "0px");
-    stage.current?.style.setProperty("--pointer-y", "0px");
+    stage.current?.style.setProperty("--paper-drift", "0px");
   }
   useEffect(() => {
     if (motionPaused) resetDepth();
@@ -182,150 +123,35 @@ function HeroVisual({ motionPaused }) {
   function moveDepth(event) {
     if (
       motionPaused ||
-      event.pointerType === "touch" ||
+      event.pointerType !== "mouse" ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
+    ) return;
     const bounds = event.currentTarget.getBoundingClientRect();
     stage.current.style.setProperty(
-      "--pointer-x",
-      `${((event.clientX - bounds.left) / bounds.width - 0.5) * 32}px`,
-    );
-    stage.current.style.setProperty(
-      "--pointer-y",
-      `${((event.clientY - bounds.top) / bounds.height - 0.5) * 22}px`,
+      "--paper-drift", `${((event.clientX - bounds.left) / bounds.width - 0.5) * 14}px`,
     );
   }
   return (
-    <div
-      className="hero-visual"
-      ref={stage}
-      onPointerMove={moveDepth}
-      onPointerLeave={resetDepth}
-      role="img"
-      aria-label="Пример курса: программа из трёх уроков, публикация и доступ учеников"
-    >
-      <div className="stage-shadow" aria-hidden="true" />
-      <span className="scene-note note-author" aria-hidden="true">
-        Из вашего опыта
-        <svg viewBox="0 0 100 70">
-          <path d="M4 5C67-2 88 17 76 60m-8-10 8 12 12-9" />
-        </svg>
-      </span>
-      <span className="scene-note note-student" aria-hidden="true">
-        В чьё-то «получилось»
-        <svg viewBox="0 0 100 60">
-          <path d="M93 8C54-5 18 10 18 49m-9-9 9 11 11-10" />
-        </svg>
-      </span>
-      <Sparkle className="sky-sparkle sparkle-two" />
-      <div className="floating-card lessons-card" aria-hidden="true">
-        <div className="mini-card-heading">
-          <span className="mini-icon">▤</span> Программа курса{" "}
-          <span className="mini-dots">···</span>
+    <figure className="landing-collage" ref={stage}
+      onPointerMove={moveDepth} onPointerLeave={resetDepth}
+      role="img" aria-label="Иллюстрация урока «Типология клиентов в B2B»: программа курса и превью учебного видео">
+      <img className="collage-art" src="/images/landing-paper.webp" alt=""
+        width="1536" height="1024" fetchPriority="high" draggable="false" />
+      <div className="collage-screen" aria-hidden="true">
+        <div className="collage-rail">
+          <span><LineIcon name="play" /> Курс</span>
+          <i /><i /><i /><i />
         </div>
-        <div className="mini-lesson">
-          <span>01</span>
-          <div>
-            Свет и экспозиция<small>Опубликован</small>
-          </div>
-          <i>✓</i>
-        </div>
-        <div className="mini-lesson">
-          <span>02</span>
-          <div>
-            Композиция кадра<small>Опубликован</small>
-          </div>
-          <i>✓</i>
-        </div>
-        <div className="mini-lesson">
-          <span>03</span>
-          <div>
-            Практика съёмки<small>Черновик</small>
-          </div>
-          <i className="draft-dot">○</i>
+        <div className="collage-lesson">
+          <strong>Типология клиентов в B2B</strong>
+          <div className="collage-video"><span><LineIcon name="play" /></span></div>
+          <div className="collage-timeline" />
         </div>
       </div>
-      <div className="course-book" aria-hidden="true">
-        <div className="book-cover">
-          <span className="book-overline">
-            Творческие навыки <span>↗</span>
-          </span>
-          <h2>
-            Основы
-            <br />
-            фотографии
-          </h2>
-          <div className="book-flower">
-            <svg
-              className="book-aperture"
-              viewBox="0 0 140 140"
-              aria-hidden="true"
-            >
-              <circle
-                cx="70"
-                cy="70"
-                r="60"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth=".6"
-              />
-              {[0, 60, 120, 180, 240, 300].map((angle) => (
-                <path
-                  key={angle}
-                  d="M70 18C96 18 112 32 118 48L78 61L70 18Z"
-                  transform={`rotate(${angle} 70 70)`}
-                  fill="currentColor"
-                  opacity=".8"
-                />
-              ))}
-              <circle cx="70" cy="70" r="19" fill="#e7dfd1" />
-              <circle
-                cx="70"
-                cy="70"
-                r="7"
-                fill="none"
-                stroke="#6a7e90"
-                strokeWidth=".7"
-              />
-            </svg>
-          </div>
-          <div className="book-footer">
-            <span>Пример курса</span>
-            <span>3 урока</span>
-          </div>
-        </div>
+      <div className="collage-chat" aria-hidden="true">
+        <LineIcon name="chat" /><span><i /><i /></span>
       </div>
-      <div className="floating-card access-card" aria-hidden="true">
-        <div className="mini-card-heading">
-          <span className="mini-icon">⌘</span> Доступ к курсу
-        </div>
-        <div className="mini-person">
-          <span className="person-avatar">А</span>
-          <span>
-            Анна<small>Ученица курса</small>
-          </span>
-          <span className="access-pill">
-            Открыт <i>✓</i>
-          </span>
-        </div>
-        <div className="mini-person">
-          <span className="person-avatar beige">М</span>
-          <span>
-            Михаил<small>Ученик курса</small>
-          </span>
-          <span className="access-pill">
-            Открыт <i>✓</i>
-          </span>
-        </div>
-        <div className="access-note">
-          <span>↗</span> Вы решаете, кто учится
-        </div>
-      </div>
-      <div className="floating-label" aria-hidden="true">
-        <span>✓</span> Урок опубликован
-      </div>
-    </div>
+    </figure>
   );
 }
 
@@ -392,37 +218,34 @@ function DemoForm() {
       <div className="container">
         <div className="demo-panel reveal">
           <div className="demo-intro">
-            <span className="eyebrow">Начнём с вашего курса</span>
             <h2 id="demo" tabIndex={-1}>
               Запросить демо
             </h2>
-            <p id="demo-note">
-              Это демонстрационная форма. Email никуда не отправляется.
-            </p>
           </div>
           <form
-            className="demo-form"
+            className="demo-form landing-form"
             onSubmit={handleSubmit}
             noValidate
             aria-labelledby="demo"
           >
-            <label htmlFor="demo-email">Email</label>
+            <label className="visually-hidden" htmlFor="demo-email">Email</label>
             <div className="demo-controls">
               <input
                 id="demo-email"
                 name="email"
                 type="email"
                 autoComplete="email"
-                placeholder="name@example.com"
+                placeholder="Email"
                 required
                 aria-invalid={error ? true : undefined}
                 aria-describedby={error ? "demo-note demo-error" : "demo-note"}
                 onInput={() => setFeedback("")}
               />
               <button type="submit" className="button button-submit">
-                Запросить демо <span aria-hidden="true">→</span>
+                Запросить демо
               </button>
             </div>
+            <p className="demo-note" id="demo-note">Демо-форма не отправляет данные.</p>
             <p className="form-error" id="demo-error" aria-live="polite">
               {error}
             </p>
@@ -441,8 +264,22 @@ function DemoForm() {
 export default function App() {
   const [motionPaused, setMotionPaused] = useState(false);
   useReveal();
+  useEffect(() => {
+    const openFromHash = () => {
+      if (["#course-example", "#features", "#course-demo"].includes(window.location.hash)) {
+        const panel = document.getElementById("course-demo");
+        if (panel) {
+          panel.open = true;
+          requestAnimationFrame(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView());
+        }
+      }
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, []);
   return (
-    <div className="app-shell" data-motion={motionPaused ? "paused" : "active"}>
+    <div className="app-shell landing-v2" data-motion={motionPaused ? "paused" : "active"}>
       <a className="skip-link" href="#main">
         К содержанию
       </a>
@@ -450,9 +287,8 @@ export default function App() {
         <div className="container header-content">
           <Logo />
           <nav className="site-nav" aria-label="Разделы страницы">
-            <a href="#materials-title">Форматы</a>
-            <a href="#features">Возможности</a>
-            <a href="#launch">Запуск курса</a>
+            <a href="#materials">Возможности</a>
+            <a href="#launch">Как начать</a>
             <a href="#faq">FAQ</a>
           </nav>
           <DemoLink className="button button-outline" />
@@ -461,69 +297,36 @@ export default function App() {
 
       <main id="main" tabIndex={-1}>
         <section className="hero" aria-labelledby="hero-title">
-          <Cloud className="cloud-left" />
-          <Cloud className="cloud-right" />
-          <Cloud className="cloud-floor" />
           <div className="container hero-layout">
             <div className="hero-copy">
-              <p className="hero-audience">Для тех, кто создаёт обучение</p>
               <h1 id="hero-title">
-                Ваши знания.
-                <br />
-                <span>
-                  Чьё-то новое <em>начало.</em>
-                </span>
+                <span>LMS от e-learning-</span>
+                <span>эксперта</span>
+                <span>для e-learning-</span>
+                <span>экспертов</span>
               </h1>
-              <p className="hero-lead">
-                LMS от e-learning-эксперта —<br className="lead-break" /> для
-                e-learning-экспертов.
-              </p>
-              <p className="hero-description">
-                Для удобства учащихся и преподавателей.
-              </p>
-              <p className="hero-use-cases">
-                Для онлайн-школ, корпоративного обучения
-                <br className="audience-break" /> и индивидуальных авторов
-                курсов.
+              <p className="hero-subtitle">
+                Для авторов курсов, онлайн-школ и команд обучения.
               </p>
               <div className="hero-actions">
                 <DemoLink className="button button-primary" />
-                <a className="hero-secondary" href="#course-example">
-                  <span className="play-icon" aria-hidden="true">
-                    ▷
-                  </span>{" "}
-                  Посмотреть, как работает
-                </a>
               </div>
             </div>
             <HeroVisual motionPaused={motionPaused} />
-            <div className="hero-footnote">
-              <span>Место, где знания становятся курсом</span>
-              <button
-                className="motion-toggle"
-                type="button"
-                aria-pressed={motionPaused}
-                onClick={() => setMotionPaused(!motionPaused)}
-              >
-                {motionPaused ? "▷ Включить анимацию" : "Ⅱ Остановить анимацию"}
-              </button>
-            </div>
+            <button className="motion-toggle" type="button" aria-pressed={motionPaused}
+              aria-label={motionPaused ? "Включить анимацию" : "Остановить анимацию"}
+              title={motionPaused ? "Включить анимацию" : "Остановить анимацию"}
+              onClick={() => setMotionPaused(!motionPaused)}>
+              <span aria-hidden="true">{motionPaused ? "▷" : "Ⅱ"}</span>
+            </button>
           </div>
         </section>
 
         <LearningMaterials />
-        <CourseExamples />
 
         <section className="section launch" aria-labelledby="launch">
           <div className="container reveal">
-            <div className="centered-heading">
-              <span className="eyebrow">От идеи к обучению</span>
-              <h2 id="launch">
-                Большое начинается
-                <br />с трёх простых шагов.
-              </h2>
-              <p>Вы делитесь опытом. LMS помогает его организовать.</p>
-            </div>
+            <h2 id="launch">Как начать</h2>
             <ol className="launch-list" role="list">
               {steps.map(({ title, description }, index) => (
                 <li key={title}>
@@ -540,15 +343,7 @@ export default function App() {
 
         <section className="section faq" aria-labelledby="faq">
           <div className="container faq-layout reveal">
-            <div>
-              <span className="eyebrow">Разберёмся в деталях</span>
-              <h2 id="faq">Хорошие вопросы.</h2>
-              <p className="faq-intro">
-                Всё, что стоит знать
-                <br />
-                перед первым курсом.
-              </p>
-            </div>
+            <h2 id="faq">Частые вопросы</h2>
             <div className="faq-list">
               {questions.map(({ question, answer }) => (
                 <details key={question}>
@@ -569,7 +364,6 @@ export default function App() {
       <footer className="site-footer">
         <div className="container footer-content">
           <Logo />
-          <p className="footer-note">Знания заслуживают своего пространства.</p>
           <a className="back-to-top" href="#top">
             Наверх <span aria-hidden="true">↑</span>
           </a>
