@@ -19,8 +19,10 @@ async function smoke() {
       const screen = await page.evaluate(() => ({
         width: innerWidth, height: innerHeight, content: document.documentElement.scrollWidth,
         ctaBottom: document.querySelector(".hero-actions a").getBoundingClientRect().bottom,
+        heroBottom: document.querySelector(".hero").getBoundingClientRect().bottom,
       }));
       assert(screen.content <= screen.width, `Horizontal overflow at ${width}px`);
+      assert(screen.heroBottom >= screen.height - 2, `First section is shorter than the screen at ${width}px`);
       assert(screen.ctaBottom <= screen.height, `Demo button below first screen at ${width}px`);
     }
     await page.locator(".hero-actions a").focus();

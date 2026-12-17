@@ -295,7 +295,14 @@ export default function App() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="container hero-layout">
             <div className="hero-copy">
-              <h1 id="hero-title">Создавайте курсы и обучайте онлайн</h1>
+              <h1 id="hero-title">
+                <span className="hero-line">
+                  LMS от <span className="hero-term">e-learning-эксперта</span>
+                </span>{" "}
+                <span className="hero-line">
+                  для <span className="hero-term">e-learning-экспертов</span>
+                </span>
+              </h1>
               <p className="hero-subtitle">
                 Собирайте уроки, проводите вебинары и открывайте доступ ученикам в одной LMS.
               </p>
