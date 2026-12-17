@@ -1,0 +1,81 @@
+name: LMS CI/CD
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build and verify LMS
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: |
+          npm run build
+          printf '%s\n' "$GITHUB_SHA" > dist/release-id.txt
+      - name: Browser smoke tests
+        run: |
+          npm install --prefix "$RUNNER_TEMP/lms-smoke" --no-audit --no-fund playwright@1.66.0
+          "$RUNNER_TEMP/lms-smoke/node_modules/.bin/playwright" install --with-deps chromium
+          python3 -m http.server 4217 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/lms-preview.log" 2>&1 &
+          trap 'kill "$!" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4217/ >/dev/null 2>&1 && break; sleep 1; done
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/lms-smoke/node_modules/playwright" node deploy/smoke.cjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: lms-build
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    name: Deploy main to mbsok.ru
+    needs: verify
+    if: github.repository == 'MBSokGT/mbsok-lms' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    environment: production
+    concurrency:
+      group: mbsok-lms-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: lms-build
+          path: dist
+      - name: Publish reviewed build and verify live HTTPS
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LMS_DEPLOY_KEY: ${{ secrets.LMS_DEPLOY_KEY }}
+          LMS_KNOWN_HOSTS: ${{ secrets.LMS_KNOWN_HOSTS }}
+          LMS_VPS_HOST: ${{ vars.LMS_VPS_HOST }}
+        run: bash deploy/ship.sh
+
+  check-public-site:
+    name: Check public website after push
+    needs: [verify, deploy]
+    if: always() && github.repository == 'MBSokGT/mbsok-lms' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: bash deploy/check-live.sh
