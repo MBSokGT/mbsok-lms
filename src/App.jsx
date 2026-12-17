@@ -115,8 +115,32 @@ function Logo() {
 }
 
 function DemoLink({ className }) {
+  function navigateToDemo(event) {
+    if (
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      event.button !== 0
+    )
+      return;
+    event.preventDefault();
+    const heading = document.getElementById("demo");
+    if (!heading) return;
+    if (window.location.hash !== "#demo")
+      window.history.pushState(null, "", "#demo");
+    heading.focus({ preventScroll: true });
+    heading
+      .closest("section")
+      .scrollIntoView({
+        block: "start",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+  }
   return (
-    <a className={className} href="#demo">
+    <a className={className} href="#demo" onClick={navigateToDemo}>
       Запросить демо
     </a>
   );
@@ -323,6 +347,14 @@ export default function App() {
   useReveal();
   useEffect(() => {
     const openFromHash = () => {
+      if (window.location.hash === "#demo") {
+        requestAnimationFrame(() => {
+          const heading = document.getElementById("demo");
+          heading?.focus({ preventScroll: true });
+          heading?.closest("section").scrollIntoView({ block: "start" });
+        });
+        return;
+      }
       if (
         ["#course-example", "#features", "#course-demo"].includes(
           window.location.hash,
@@ -367,25 +399,12 @@ export default function App() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="container hero-layout">
             <div className="hero-copy">
-              <h1 id="hero-title">
-                <span className="hero-line">
-                  LMS от{" "}
-                  <span className="hero-term">
-                    <span>e-learning-</span>
-                    <wbr />
-                    эксперта
-                  </span>
-                </span>{" "}
-                <span className="hero-line">
-                  для{" "}
-                  <span className="hero-term">
-                    <span>e-learning-</span>
-                    <wbr />
-                    экспертов
-                  </span>
-                </span>
-              </h1>
+              <h1 id="hero-title">MBSok LMS</h1>
               <p className="hero-subtitle">
+                LMS от e-learning-эксперта —<br />
+                для e-learning-экспертов.
+              </p>
+              <p className="hero-audience">
                 Для авторов курсов, онлайн-школ и команд корпоративного
                 обучения.
               </p>
@@ -411,9 +430,13 @@ export default function App() {
 
         <LearningMaterials />
 
-        <section className="section launch" aria-labelledby="launch">
+        <section
+          className="section launch"
+          id="launch"
+          aria-labelledby="launch-title"
+        >
           <div className="container reveal">
-            <h2 id="launch">Как начать</h2>
+            <h2 id="launch-title">Как начать</h2>
             <ol className="launch-list" role="list">
               {steps.map(({ title, description }, index) => (
                 <li key={title}>
@@ -428,9 +451,9 @@ export default function App() {
           </div>
         </section>
 
-        <section className="section faq" aria-labelledby="faq">
+        <section className="section faq" id="faq" aria-labelledby="faq-title">
           <div className="container faq-layout reveal">
-            <h2 id="faq">Частые вопросы</h2>
+            <h2 id="faq-title">Частые вопросы</h2>
             <div className="faq-list">
               {questions.map(({ question, answer }) => (
                 <details key={question} name="lms-faq">

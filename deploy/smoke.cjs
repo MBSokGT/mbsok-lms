@@ -29,6 +29,18 @@ async function smoke() {
         artBottom: document
           .querySelector(".landing-collage")
           .getBoundingClientRect().bottom,
+        titleFont: parseFloat(
+          getComputedStyle(document.querySelector("h1")).fontSize,
+        ),
+        subtitleFont: parseFloat(
+          getComputedStyle(document.querySelector(".hero-subtitle")).fontSize,
+        ),
+        audienceFont: parseFloat(
+          getComputedStyle(document.querySelector(".hero-audience")).fontSize,
+        ),
+        sectionHeights: [
+          ...document.querySelectorAll("main > .section:not(.demo)"),
+        ].map((el) => el.getBoundingClientRect().height),
         titleWidth: document.querySelector("h1").clientWidth,
         titleContent: document.querySelector("h1").scrollWidth,
         brandRight: document
@@ -54,8 +66,21 @@ async function smoke() {
         screen.artBottom <= screen.heroBottom + 1,
         `Hero artwork leaves its section at ${width}px`,
       );
-      if (width >= 1024)
-        assert(screen.heroBottom < 720, `Oversized desktop hero at ${width}px`);
+      assert(
+        screen.titleFont > screen.subtitleFont &&
+          screen.subtitleFont > screen.audienceFont,
+        `Text hierarchy is lost at ${width}px`,
+      );
+      assert(screen.titleFont <= 40, `Heading is oversized at ${width}px`);
+      assert(
+        screen.sectionHeights.every((height) => height >= screen.height - 1),
+        `Content block is shorter than one screen at ${width}px`,
+      );
+      if (width >= 768)
+        assert(
+          Math.abs(screen.heroBottom - screen.height) <= 1,
+          `First screen does not align with viewport at ${width}px`,
+        );
       assert(
         screen.ctaBottom <= screen.height,
         `Demo button below first screen at ${width}px`,
@@ -113,7 +138,7 @@ async function smoke() {
     assert(await page.locator("#example-course-title").isVisible());
     assert.deepEqual(errors, []);
     console.log(
-      "LMS smoke passed: 7 widths, bounded hero, heading, header, images, keyboard, FAQ, form, course examples",
+      "LMS smoke passed: 7 widths, full-screen sections, text hierarchy, header, images, keyboard, FAQ, form, course examples",
     );
   } finally {
     await browser.close();
