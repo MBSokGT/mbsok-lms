@@ -22,12 +22,12 @@ const questions = [
   {
     question: "Какие форматы поддерживаются?",
     answer:
-      "SCORM-курсы, лонгриды, файлы, фотографии, таблицы и базы знаний. Для живых занятий в MBSok LMS есть встроенная платформа для вебинаров.",
+      "Можно добавлять SCORM-курсы, лонгриды, файлы, фото, таблицы и базы знаний. Живые занятия проходят во встроенной платформе для вебинаров.",
   },
   {
     question: "Как открыть доступ к курсу?",
     answer:
-      "Доступом управляет автор курса или команда обучения: вы решаете, кому открыть уже опубликованный курс.",
+      "Опубликуйте курс и выберите, кому открыть доступ. Это может сделать автор курса или команда обучения.",
   },
   {
     question: "Кому подходит эта LMS?",
@@ -37,7 +37,7 @@ const questions = [
   {
     question: "Что произойдёт после заполнения формы?",
     answer:
-      "Браузер проверит формат email и покажет подтверждение на странице. Данные никуда не отправляются.",
+      "На странице появится подтверждение, что email введён верно. Форма ничего не отправляет и не сохраняет.",
   },
 ];
 
@@ -54,7 +54,6 @@ const iconPaths = {
   video: "M3 6h12v12H3V6Zm12 4 6-4v12l-6-4",
   book: "M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15",
   play: "m9 6 9 6-9 6V6Z",
-  chat: "M4 5h16v11h-8l-5 4v-4H4V5Zm4 5h8",
 };
 
 function LineIcon({ name }) {
@@ -147,9 +146,6 @@ function HeroVisual({ motionPaused }) {
           <div className="collage-video"><span><LineIcon name="play" /></span></div>
           <div className="collage-timeline" />
         </div>
-      </div>
-      <div className="collage-chat" aria-hidden="true">
-        <LineIcon name="chat" /><span><i /><i /></span>
       </div>
     </figure>
   );
@@ -299,13 +295,11 @@ export default function App() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="container hero-layout">
             <div className="hero-copy">
-              <h1 id="hero-title">
-                <span>LMS от e-learning-</span>
-                <span>эксперта</span>
-                <span>для e-learning-</span>
-                <span>экспертов</span>
-              </h1>
+              <h1 id="hero-title">Создавайте курсы и обучайте онлайн</h1>
               <p className="hero-subtitle">
+                Собирайте уроки, проводите вебинары и открывайте доступ ученикам в одной LMS.
+              </p>
+              <p className="hero-positioning">
                 Для авторов курсов, онлайн-школ и команд обучения.
               </p>
               <div className="hero-actions">
@@ -346,7 +340,7 @@ export default function App() {
             <h2 id="faq">Частые вопросы</h2>
             <div className="faq-list">
               {questions.map(({ question, answer }) => (
-                <details key={question}>
+                <details key={question} name="lms-faq">
                   <summary>
                     {question}
                     <span className="faq-indicator" aria-hidden="true" />

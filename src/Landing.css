@@ -8,19 +8,21 @@
   --sand: #eee1d4;
   --blue: #d3e2ef;
   --blue-light: #e2ebf3;
-  --landing-gutter: clamp(1.125rem, 4.65vw, 4.5rem);
+  --landing-gutter: clamp(1.125rem, 4.5vw, 3.25rem);
+  --landing-width: 70rem;
+  --landing-text: #343840;
 }
 .landing-v2 > .site-header .container,
 .landing-v2 > .site-footer .container,
 .landing-v2 main > section > .container {
-  width: min(100% - var(--landing-gutter) - var(--landing-gutter), 82rem);
+  width: min(100% - var(--landing-gutter) - var(--landing-gutter), var(--landing-width));
 }
-.landing-v2 main > .section { padding-block: clamp(2.5rem, 4.7vw, 4.75rem); }
+.landing-v2 main > .section { padding-block: clamp(2.25rem, 3.65vw, 3.75rem); }
 .landing-v2 main > .section h2:not(.features h2) {
-  font-size: clamp(2rem, 4vw, 3.55rem);
-  font-weight: 635;
-  line-height: 1.14;
-  letter-spacing: -.055em;
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  font-weight: 595;
+  line-height: 1.2;
+  letter-spacing: -.038em;
 }
 .landing-v2 .site-header {
   position: relative; inset: auto; background: var(--surface);
@@ -31,7 +33,7 @@
   min-height: 4.4rem; border: 0;
 }
 .landing-v2 .brand {
-  font-family: var(--display); font-size: clamp(1.2rem, 2.3vw, 2rem);
+  font-family: var(--display); font-size: clamp(1.2rem, 2vw, 1.65rem);
   font-weight: 680; letter-spacing: -.04em;
 }
 .landing-v2 .site-nav {
@@ -44,37 +46,42 @@
   background: #d4e4f2; overflow: clip;
 }
 .landing-v2 .hero-layout {
-  display: grid; grid-template-columns: minmax(0, .97fr) minmax(0, 1.03fr);
-  align-items: center; padding: 0; min-height: clamp(28rem, 42vw, 43rem);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.75rem, 4.5vw, 4rem); align-items: center;
+  padding-block: clamp(2.25rem, 4.4vw, 4rem); min-height: 0;
 }
 .landing-v2 .hero-copy {
-  text-align: left; padding-block: clamp(2.5rem, 5vw, 5rem);
+  text-align: left; padding: 0;
 }
 .landing-v2 .hero h1 {
-  margin: 0; max-width: none;
-  font-size: clamp(2.68rem, 4.8vw, 4.65rem); line-height: 1.04;
-  letter-spacing: -.067em; font-weight: 660;
-  overflow-wrap: normal;
+  margin: 0; max-width: 20ch;
+  font-size: clamp(2rem, 3.65vw, 3.2rem); line-height: 1.12;
+  letter-spacing: -.042em; font-weight: 595;
+  text-wrap: balance;
 }
-.landing-v2 .hero h1 > span { display: block; color: inherit; }
 .landing-v2 .hero-subtitle {
-  margin-top: 1.55rem; max-width: 27ch; font-size: clamp(1.05rem, 1.85vw, 1.48rem);
-  line-height: 1.44;
+  margin-top: 1.1rem; max-width: 38ch;
+  font-size: clamp(1.02rem, 1.4vw, 1.17rem); line-height: 1.58;
+  color: var(--landing-text);
 }
-.landing-v2 .hero-actions { justify-content: flex-start; margin-top: 1.55rem; }
+.landing-v2 .hero-positioning {
+  margin-top: .55rem; max-width: 42ch; color: var(--landing-text);
+  font-size: .99rem; line-height: 1.55;
+}
+.landing-v2 .hero-actions { justify-content: flex-start; margin-top: 1.35rem; }
 .landing-collage {
   position: relative; display: grid; place-items: center; isolation: isolate;
-  margin-right: calc(-1 * var(--landing-gutter));
-  align-self: stretch; min-width: 0; overflow: hidden;
+  margin: 0; align-self: center; aspect-ratio: 1.42; min-width: 0;
+  overflow: hidden; border-radius: var(--radius);
   --paper-drift: 0px;
 }
 .collage-art {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; object-position: 54% 50%;
-  mask-image: linear-gradient(90deg, transparent, #000 19%);
+
 }
 .collage-screen {
-  position: absolute; top: 28%; left: 12%; width: 75%;
+  position: absolute; top: 25%; left: 15%; width: 72%;
   display: grid; grid-template-columns: minmax(0, .46fr) minmax(0, 1fr);
   aspect-ratio: 1.64; overflow: hidden; color: #242831;
   border: 1px solid #fff9; border-radius: clamp(.65rem, 1.8vw, 1.25rem);
@@ -89,8 +96,7 @@
   font-size: clamp(.58rem, 1vw, .88rem); white-space: nowrap;
 }
 .collage-rail svg { width: 1rem; height: 1rem; }
-.collage-rail > i,
-.collage-chat i {
+.collage-rail > i {
   display: block; width: 89%; height: .3rem; margin-block: 12%;
   border-radius: 2rem; background: #9c8b7b76;
 }
@@ -101,7 +107,7 @@
 .collage-lesson { display: flex; min-width: 0; flex-direction: column; padding: 7% 7% 7% 8%; }
 .collage-lesson strong {
   max-width: 16ch; font-family: var(--display); font-weight: 650;
-  font-size: clamp(.86rem, 2.25vw, 2.24rem); line-height: 1.15; letter-spacing: -.045em;
+  font-size: clamp(.86rem, 1.75vw, 1.6rem); line-height: 1.15; letter-spacing: -.045em;
 }
 .collage-video {
   flex: 1; position: relative; display: grid; place-items: center; isolation: isolate;
@@ -124,21 +130,8 @@
   height: .18rem; margin-top: 5%; border-radius: 2rem;
   background: linear-gradient(90deg, #786658 64%, #aea09280 64%);
 }
-.collage-chat {
-  position: absolute; left: 5%; top: 72%; width: 30%; padding: 4% 4.5%;
-  display: flex; flex-direction: column; gap: 7px; color: #4a6379;
-  background: linear-gradient(145deg, #e7f2feeb, #9db8d0ef);
-  border: 1px solid #eef5fdc0; border-radius: 1rem; box-shadow: 0 1rem 2rem #3f526332;
-  transform: translateX(calc(var(--paper-drift) * -.5)); transition: transform 700ms var(--motion-curve);
-  animation: landing-paper-float 7s ease-in-out infinite;
-}
-.collage-chat svg { width: 1.4rem; height: 1.4rem; }
-.collage-chat i { width: 100%; margin: 0 0 .38rem; background: #5f7c92a0; }
-.collage-chat i:last-child { width: 80%; margin: 0; }
-@keyframes landing-paper-float { 50% { translate: 0 -.36rem; } }
-.landing-v2[data-motion="paused"] .collage-chat { animation-play-state: paused; }
 .landing-v2 .motion-toggle {
-  position: absolute; z-index: 4; bottom: .7rem; right: 0;
+  position: absolute; z-index: 4; bottom: calc(clamp(2.25rem, 4.4vw, 4rem) + .55rem); right: .55rem;
   width: 2.75rem; min-height: 2.75rem; border-radius: 50%;
   color: #33475b; background: #f7fbffbd; font-size: .85rem;
 }
@@ -157,9 +150,9 @@
 .format-card:last-child { background: var(--sand); border-color: #f3e8de; }
 .format-card svg { flex: 0 0 auto; width: clamp(1.75rem, 4.3vw, 3.45rem); }
 .format-card dt {
-  font: 635 clamp(1.25rem, 2.55vw, 2.05rem)/1.16 var(--display); letter-spacing: -.035em;
+  font: 610 clamp(1.25rem, 2vw, 1.65rem)/1.22 var(--display); letter-spacing: -.035em;
 }
-.format-card dd { margin: .45rem 0 0; line-height: 1.45; color: #494747; }
+.format-card dd { margin: .45rem 0 0; line-height: 1.55; color: var(--landing-text); }
 .materials-extras { margin-top: 1.25rem; color: #504b45; font-size: .92rem; }
 .course-disclosure { margin-top: .9rem; }
 .course-disclosure > summary {
@@ -180,19 +173,24 @@
   font-weight: 590; letter-spacing: -.04em;
 }
 .landing-v2 .launch h3 { font-size: clamp(1.18rem, 2vw, 1.75rem); font-weight: 570; }
-.landing-v2 .launch-list p { max-width: 22rem; margin-top: .45rem; color: #56524c; }
+.landing-v2 .launch-list p { max-width: 22rem; margin-top: .45rem; color: var(--landing-text); font-size: .97rem; line-height: 1.55; }
 .landing-v2 .faq { border: 0; background: var(--surface); }
-.landing-v2 .faq-layout { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+.landing-v2 .faq-layout { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
 .landing-v2 .faq-list { display: grid; gap: .65rem; }
 .landing-v2 .faq-list details {
-  border: 1px solid #cfc0b1; border-radius: var(--radius); background: #ffffff29;
+  border: 1px solid #ccc0b4; border-radius: var(--radius); background: var(--paper);
 }
 .landing-v2 .faq-list summary {
-  min-height: 3.65rem; padding: .65rem clamp(.8rem, 2vw, 1.4rem); font-size: 1.04rem;
+  min-height: 3.4rem; padding: .7rem clamp(1rem, 2vw, 1.4rem); font-size: 1.06rem; font-weight: 590; line-height: 1.42; color: var(--ink);
 }
-.landing-v2 .faq-list details:hover { background: var(--paper); }
+.landing-v2 .faq-list details[open] { border-color: #9fb3c4; }
+.landing-v2 .faq-list summary:hover,
+.landing-v2 .faq-list details[open] summary { color: var(--ink); }
 .landing-v2 .faq-indicator { border: 0; }
-.landing-v2 .faq-list p { padding: .25rem clamp(.8rem, 2vw, 1.4rem) 1rem; max-width: 53rem; }
+.landing-v2 .faq-list p {
+  padding: .05rem clamp(1rem, 2vw, 1.4rem) 1.1rem;
+  max-width: 66ch; font-size: 1rem; line-height: 1.6; color: var(--landing-text);
+}
 .landing-v2 .demo, .landing-v2 .site-footer {
   border: 0; background: var(--blue);
 }
@@ -214,22 +212,20 @@
   .landing-v2 .header-content { grid-template-columns: 1fr auto; }
   .landing-v2 .site-nav { display: none; }
   .landing-v2 .hero-layout { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
-  .landing-v2 .hero h1 { font-size: clamp(2.2rem, 5.4vw, 3.6rem); }
+  .landing-v2 .hero h1 { font-size: clamp(1.95rem, 4.4vw, 2.75rem); }
   .landing-v2 .hero-subtitle { margin-top: 1rem; }
 }
 @media (max-width: 38rem) {
   .landing-v2 .header-content { min-height: 3.6rem; }
   .landing-v2 .button-outline { min-height: 2.75rem; padding-inline: .62rem; font-size: .81rem; }
-  .landing-v2 .hero-layout { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .landing-v2 .hero h1 { font-size: clamp(1.95rem, 8.4vw, 3.4rem); }
-  .landing-v2 .hero-copy { padding: 2rem 0 .65rem; }
-  .landing-v2 .hero-actions { margin-top: 1rem; }
-  .landing-collage { aspect-ratio: 1.48; margin-inline: calc(-1 * var(--landing-gutter)); }
-  .collage-art { object-position: center 54%; mask-image: none; }
+  .landing-v2 .hero-layout { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; padding-block: 1.8rem; }
+  .landing-v2 .hero h1 { font-size: clamp(1.9rem, 7.2vw, 2.45rem); }
+  .landing-v2 .hero-actions { margin-top: 1.1rem; }
+  .landing-collage { aspect-ratio: 1.5; }
+  .collage-art { object-position: center 54%; }
+  .landing-v2 .motion-toggle { bottom: 2.12rem; }
   .collage-screen { top: 18%; left: 14%; width: 69%; }
   .collage-lesson strong { font-size: clamp(.82rem, 3.9vw, 1.25rem); }
-  .collage-chat { top: 64%; left: 8%; padding: 2.7% 4%; }
-  .collage-chat svg { width: 1rem; height: 1rem; }
   .collage-rail > i { height: .22rem; margin-block: 10%; }
   .material-grid { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
   .format-card dd { font-size: .93rem; }
@@ -242,6 +238,9 @@
   .landing-v2 .button-submit { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .collage-chat, .collage-screen { animation: none; transition: none; }
+  .collage-screen { transition: none; }
   .landing-v2 .motion-toggle { display: none; }
 }
+
+.landing-v2 .hero-actions .button { margin: 0; justify-content: center; }
+.landing-v2 .demo .button-submit { justify-content: center; text-align: center; }
